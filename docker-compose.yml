@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  postgres-ledger:
+    image: postgres:16-alpine
+    container_name: postgres-ledger
+    environment:
+      POSTGRES_DB: ledger_db
+      POSTGRES_USER: fintech_user
+      POSTGRES_PASSWORD: fintech_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_ledger_data:/var/lib/postgresql/data
+
+  rabbitmq-ledger:
+    image: rabbitmq:3-management-alpine
+    container_name: rabbitmq-ledger
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: fintech_mq
+      RABBITMQ_DEFAULT_PASS: mq_password
+    volumes:
+      - rabbitmq_ledger_data:/var/lib/rabbitmq
+
+volumes:
+  postgres_ledger_data:
+  rabbitmq_ledger_data:
